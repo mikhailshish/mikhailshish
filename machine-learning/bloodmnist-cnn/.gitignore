@@ -1,0 +1,19 @@
+# Locally downloaded dataset and training checkpoints
+/data/
+/.cache/
+*.pt
+*.pth
+*.npz
+*.npz.partial
+
+# Python environment and generated files
+/.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
