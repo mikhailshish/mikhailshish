@@ -27,7 +27,7 @@ The selected model used SiLU activations and stochastic gradient descent. I trai
 
 **[Machine learning labs · MIPT](https://github.com/mikhailshish/mikhailshish/tree/main/machine-learning/classical-machine-learning)**
 
-My lab assignments focus on training models, comparing their predictions and evaluating performance on held-out data.
+Four lab notebooks cover nonparametric regression with Nadaraya–Watson kernel smoothing, ridge regression and SVMs, AdaBoost with decision stumps, and K-means clustering with PCA. Each includes implementation, evaluation and interpretation of the results.
 
 ### Bioinformatics Pipelines and Software Engineering
 

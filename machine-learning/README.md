@@ -1,10 +1,10 @@
 # Machine Learning and Deep Learning
 
-My ML coursework at MIPT includes experiments with classical models and neural networks. I use validation data to select models and reserve the test split for final evaluation.
+My ML coursework at MIPT includes experiments with classical models and neural networks. I use validation data for model selection and separate test data where the experimental design provides it.
 
 | Project | Focus | Material |
 | --- | --- | --- |
-| [BloodMNIST](bloodmnist-cnn/) | Blood cell classification in PyTorch | Experimental results and evaluation notes |
-| [Classical machine learning](classical-machine-learning/) | Comparing models on held-out data | Coursework overview |
+| [BloodMNIST](bloodmnist-cnn/) | Blood cell classification in PyTorch | Notebook, results and figures |
+| [Classical machine learning](classical-machine-learning/) | Nonparametric regression, linear models, boosting and clustering | Four lab notebooks |
 
 [Portfolio](../)
