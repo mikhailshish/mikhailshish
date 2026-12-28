@@ -1,6 +1,6 @@
 # Classical Machine Learning
 
-**MIPT · Machine Learning Coursework**
+**MIPT · Machine Learning Coursework · February–May 2026**
 
 Four laboratory notebooks covering the mathematical foundations of supervised and unsupervised learning. My implementations focus on understanding how the algorithms work, selecting hyperparameters, interpreting evaluation metrics, and visualizing model behavior.
 

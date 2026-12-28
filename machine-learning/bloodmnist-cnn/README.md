@@ -1,5 +1,7 @@
 # BloodMNIST · Blood cell classification with CNNs
 
+**Project period: October–December 2026**
+
 I developed and evaluated convolutional neural networks that classify individual blood cells in microscopy images. The project compares a simple CNN, four configurations of a custom residual CNN, and three transfer-learning configurations of ImageNet-pretrained AlexNet.
 
 [**Open the complete Jupyter notebook**](final_project_20_epochs_with_conclusions.ipynb) · [Dataset](https://medmnist.com/) · [Figure sources](figures/README.md)

@@ -10,7 +10,7 @@ I’m a master’s student in Algorithmic Biology at the Moscow Institute of Phy
 
 ### Machine Learning and Deep Learning
 
-**[BloodMNIST · Blood cell classification](https://github.com/mikhailshish/mikhailshish/tree/main/machine-learning/bloodmnist-cnn)**
+**[BloodMNIST · Blood cell classification](https://github.com/mikhailshish/mikhailshish/tree/main/machine-learning/bloodmnist-cnn)** · October–December 2026
 
 I compared a baseline convolutional network, residual networks and AlexNet variants in PyTorch to classify blood cells from microscopy images. I selected a residual network at epoch 18 based on validation macro-F1 and kept that choice when another model scored slightly higher on the test set.
 
@@ -25,7 +25,7 @@ The selected model used SiLU activations and stochastic gradient descent. I trai
 
 </details>
 
-**[Machine learning labs · MIPT](https://github.com/mikhailshish/mikhailshish/tree/main/machine-learning/classical-machine-learning)**
+**[Machine learning labs · MIPT](https://github.com/mikhailshish/mikhailshish/tree/main/machine-learning/classical-machine-learning)** · February–May 2026
 
 Four lab notebooks cover nonparametric regression with Nadaraya–Watson kernel smoothing, ridge regression and SVMs, AdaBoost with decision stumps, and K-means clustering with PCA. Each includes implementation, evaluation and interpretation of the results.
 
