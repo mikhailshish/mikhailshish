@@ -76,13 +76,6 @@ Open [the notebook](final_project_20_epochs_with_conclusions.ipynb) in a Jupyter
 
 The original experiments used Python 3.12 and Apple MPS. Device-specific PyTorch installation requirements and reproducibility may vary.
 
-## Limitations
-
-- One random seed was used; variability across repeated runs was not measured.
-- Cross-split hashing detects exact pixel duplicates, but the absence of donor identifiers prevents verification of patient-level independence.
-- Architectural changes and changes to optimizer settings were not fully isolated. The same test set was also used in an earlier three-epoch report.
-- The reported metrics apply to this dataset; external or clinical validation was not performed.
-
 ## Dataset attribution
 
 BloodMNIST is part of [MedMNIST v2 (Yang et al.)](https://doi.org/10.1038/s41597-022-01721-8) and is derived from the [peripheral blood cell image collection by Acevedo et al.](https://doi.org/10.17632/snkd93bnjr.1). Image examples are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [figure notes](figures/README.md) for individual figure sources.
