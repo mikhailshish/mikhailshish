@@ -1,216 +1,70 @@
 name: DevOps
+
 on:
   push:
-    branches: [main]
-    paths: ['.github/workflows/devops.yml']
+    paths:
+      - 'bioinformatics-engineering/devops/**'
+      - '.github/workflows/devops.yml'
+  pull_request:
+    paths:
+      - 'bioinformatics-engineering/devops/**'
+      - '.github/workflows/devops.yml'
+  workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
+
 jobs:
-  import:
-    if: github.repository == 'mikhailshish/mikhailshish' && github.event.before == 'd6d74225a747ac83ade0adb9557128c4358a8ce4'
+  flask:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: bioinformatics-engineering/devops/docker-flask
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
-          fetch-depth: 2
-      - name: Import verified coursework snapshots once
+          persist-credentials: false
+      - name: Build and start Flask
         run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD^)" = d6d74225a747ac83ade0adb9557128c4358a8ce4
-          for path in machine-learning bioinformatics-engineering dna-methylation-analysis; do
-            test ! -e "$path"
-          done
-          root=bioinformatics-engineering/devops
-          copy_project() {
-            local repo=$1 sha=$2 target=$3
-            git fetch --no-tags --depth=1 "https://github.com/mikhailshish/$repo.git" "$sha"
-            test "$(git rev-parse FETCH_HEAD)" = "$sha"
-            mkdir -p "$target"
-            git archive "$sha" | tar --exclude=.github -xf - -C "$target"
-            while read -r mode type oid file; do
-              [[ "$file" == .github/* ]] && continue
-              test "$(git hash-object "$target/$file")" = "$oid"
-            done < <(git ls-tree -r "$sha")
-            sed -i "s|github.com/mikhailshish/$repo.git|github.com/mikhailshish/mikhailshish.git|;s|^cd $repo$|cd mikhailshish/$target|" "$target/README.md"
-          }
-          copy_project devOps_homework2 535b2c79833d8b8a8ee4d8a0f4fc672e3705e373 "$root/docker-flask"
-          copy_project docker_compose 41253ac460fb3d546b03ae643001ea92245e9dbe "$root/docker-compose"
-          sed -i 's|https://github.com/mikhailshish/docker_compose)|../docker-compose/)|' "$root/docker-flask/README.md"
-          test "$(find "$root" -type f | wc -l)" -eq 18
-          mkdir -p 'machine-learning'
-          cat > 'machine-learning/README.md' <<'PORTFOLIO_DOC'
-          # Machine Learning and Deep Learning
+          docker build -t flask-health .
+          docker run -d --name flask-demo -p 127.0.0.1:8080:8080 flask-health
+      - name: Verify the health response
+        run: |
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 2 http://127.0.0.1:8080/health \
+            | jq -e '.status == "ok" and .app == "Docker Homework App"'
+      - name: Stop Flask
+        if: always()
+        run: docker rm -f flask-demo
 
-          My ML coursework at MIPT includes experiments with classical models and neural networks. I use validation data to select models and reserve the test split for final evaluation.
-
-          | Project | Focus | Material |
-          | --- | --- | --- |
-          | [BloodMNIST](bloodmnist-cnn/) | Blood cell classification in PyTorch | Experimental results and evaluation notes |
-          | [Classical machine learning](classical-machine-learning/) | Comparing models on held-out data | Coursework overview |
-
-          [Portfolio](../)
-          PORTFOLIO_DOC
-          mkdir -p 'machine-learning/classical-machine-learning'
-          cat > 'machine-learning/classical-machine-learning/README.md' <<'PORTFOLIO_DOC'
-          # Classical Machine Learning
-
-          **MIPT · Machine learning labs**
-
-          My coursework covers training models, comparing predictions and evaluating performance on held-out data. The lab notebooks are not included in this repository yet.
-
-          [Machine learning](../) · [Portfolio](../../)
-          PORTFOLIO_DOC
-          mkdir -p 'bioinformatics-engineering'
-          cat > 'bioinformatics-engineering/README.md' <<'PORTFOLIO_DOC'
-          # Bioinformatics Pipelines and Software Engineering
-
-          My MIPT coursework connects genomic analysis with workflow automation and software deployment. The two DevOps projects include source code and local run instructions. The remaining sections are coursework summaries.
-
-          | Area | Focus |
-          | --- | --- |
-          | [DevOps](devops/) | Containerized Flask service and multi-service deployment |
-          | [Sequencing pipelines](genomic-pipelines/) | Read alignment, variant calling and coverage assessment |
-          | [Genomic data analysis](hail/) | Variant quality and family relatedness |
-          | [Workflow orchestration](airflow/) | Task dependencies in Apache Airflow |
-          | [Web development](django/) | URL routing and prediction views |
-
-          [Portfolio](../)
-          PORTFOLIO_DOC
-          mkdir -p 'bioinformatics-engineering/devops'
-          cat > 'bioinformatics-engineering/devops/README.md' <<'PORTFOLIO_DOC'
-          # DevOps
-
-          **MIPT · Docker and Docker Compose**
-
-          | Project | What to try | Source |
-          | --- | --- | --- |
-          | [Docker Flask](docker-flask/) | Change the port and application name without rebuilding the image. | [Flask application](docker-flask/app.py) · [Dockerfile](docker-flask/Dockerfile) |
-          | [Docker Compose](docker-compose/) | Compare a cache miss with a hit and check dependency health. | [Compose configuration](docker-compose/compose.yaml) · [Application](docker-compose/app/app.py) |
-
-          [Bioinformatics engineering](../) · [Portfolio](../../)
-          PORTFOLIO_DOC
-          mkdir -p 'dna-methylation-analysis'
-          cat > 'dna-methylation-analysis/README.md' <<'PORTFOLIO_DOC'
-          # DNA Methylation Analysis
-
-          This research is ongoing. The data, analysis code and unpublished results remain confidential.
-
-          [Portfolio](../)
-          PORTFOLIO_DOC
-          mkdir -p 'bioinformatics-engineering/genomic-pipelines'
-          cat > 'bioinformatics-engineering/genomic-pipelines/README.md' <<'PORTFOLIO_DOC'
-          # Sequencing Pipelines
-
-          **BWA-MEM2 · SAMtools · DeepVariant · SLURM**
-
-          I aligned paired-end sequencing reads from human chromosome 22, called variants and examined read coverage. I used read groups to organize the alignment work before variant calling.
-
-          [Bioinformatics engineering](../) · [Portfolio](../../)
-          PORTFOLIO_DOC
-          mkdir -p 'bioinformatics-engineering/hail'
-          cat > 'bioinformatics-engineering/hail/README.md' <<'PORTFOLIO_DOC'
-          # Genomic Data Analysis with Hail
-
-          **Hail · Python**
-
-          I examined variants in a family trio, calculated allele frequencies and evaluated relatedness. The exercise connected variant-level quality control with sample-level checks.
-
-          [Bioinformatics engineering](../) · [Portfolio](../../)
-          PORTFOLIO_DOC
-          mkdir -p 'bioinformatics-engineering/airflow'
-          cat > 'bioinformatics-engineering/airflow/README.md' <<'PORTFOLIO_DOC'
-          # Workflow Orchestration
-
-          **Apache Airflow · Python**
-
-          I defined tasks and their dependencies in directed acyclic graphs. The dependencies specify which upstream tasks must finish before the next stage can run.
-
-          [Bioinformatics engineering](../) · [Portfolio](../../)
-          PORTFOLIO_DOC
-          mkdir -p 'bioinformatics-engineering/django'
-          cat > 'bioinformatics-engineering/django/README.md' <<'PORTFOLIO_DOC'
-          # Web Applications with Django
-
-          **Django · Python**
-
-          I connected URL patterns to views in a prediction application. This separates request handling from the code that computes predictions.
-
-          [Bioinformatics engineering](../) · [Portfolio](../../)
-          PORTFOLIO_DOC
-          mkdir -p 'machine-learning/bloodmnist-cnn'
-          cat > 'machine-learning/bloodmnist-cnn/README.md' <<'PORTFOLIO_DOC'
-          # BloodMNIST · Blood cell classification
-
-          I compared a baseline convolutional network, residual networks and AlexNet variants in PyTorch to classify blood cells from microscopy images. I selected a residual network at epoch 18 based on validation macro-F1 and kept that choice when another model scored slightly higher on the test set.
-
-          | Validation macro-F1 | Test macro-F1 | Test accuracy |
-          | ---: | ---: | ---: |
-          | 97.16% | **96.41%** | **96.61%** |
-
-          <details>
-          <summary>Training and evaluation notes</summary>
-
-          The selected model used SiLU activations and stochastic gradient descent. I trained each model with one random seed. The files I used lacked donor identifiers, so I could not verify whether any donors appeared in more than one split.
-
-          </details>
-
-          [Machine learning](../) · [Portfolio](../../)
-          PORTFOLIO_DOC
-          mkdir -p '.'
-          cat > './README.md' <<'PORTFOLIO_DOC'
-          # Mikhail Shishmakov
-
-          **Computational biology · Machine learning · Cellular immunology**
-
-          I’m a master’s student in Algorithmic Biology at the Moscow Institute of Physics and Technology (MIPT). I hold a bachelor’s degree in Biology from Lomonosov Moscow State University. My work combines wet lab experience in cellular immunology with computational analysis of microscopy images and genomic data.
-
-          ## Projects
-
-          [Machine Learning and Deep Learning](#machine-learning-and-deep-learning) · [Bioinformatics Pipelines and Software Engineering](#bioinformatics-pipelines-and-software-engineering) · [DNA Methylation Analysis](#dna-methylation-analysis)
-
-          ### Machine Learning and Deep Learning
-
-          **[BloodMNIST · Blood cell classification](https://github.com/mikhailshish/mikhailshish/tree/main/machine-learning/bloodmnist-cnn)**
-
-          I compared a baseline convolutional network, residual networks and AlexNet variants in PyTorch to classify blood cells from microscopy images. I selected a residual network at epoch 18 based on validation macro-F1 and kept that choice when another model scored slightly higher on the test set.
-
-          | Validation macro-F1 | Test macro-F1 | Test accuracy |
-          | ---: | ---: | ---: |
-          | 97.16% | **96.41%** | **96.61%** |
-
-          <details>
-          <summary>Training and evaluation notes</summary>
-
-          The selected model used SiLU activations and stochastic gradient descent. I trained each model with one random seed. The files I used lacked donor identifiers, so I could not verify whether any donors appeared in more than one split.
-
-          </details>
-
-          **[Machine learning labs · MIPT](https://github.com/mikhailshish/mikhailshish/tree/main/machine-learning/classical-machine-learning)**
-
-          My lab assignments focus on training models, comparing their predictions and evaluating performance on held-out data.
-
-          ### Bioinformatics Pipelines and Software Engineering
-
-          [Coursework overview](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering) · [DevOps source code](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering/devops)
-
-          | Area | Work | Tools |
-          | --- | --- | --- |
-          | Sequencing pipelines | Aligned paired-end reads, called variants and assessed coverage on human chromosome 22. | BWA-MEM2, SAMtools, DeepVariant, SLURM |
-          | Genomic data analysis | Examined variant quality, allele frequencies and relatedness in a family trio. | Hail, Python |
-          | Workflow orchestration | Defined tasks and their dependencies in directed acyclic graphs. | Apache Airflow |
-          | Web development | Connected URL routes to views for a prediction application. | Django, Python |
-          | DevOps | [Containerized a Flask service](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering/devops/docker-flask) with configurable settings and a health endpoint. | Docker, Flask |
-          | DevOps | [Deployed a multi-service application locally](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering/devops/docker-compose) with a reverse proxy, a persistent visit counter and cached responses. | Docker Compose, Nginx, PostgreSQL, Redis |
-
-          ### DNA Methylation Analysis
-
-          [Research status](https://github.com/mikhailshish/mikhailshish/tree/main/dna-methylation-analysis) · This project is ongoing. The data, analysis code and unpublished results remain confidential.
-          PORTFOLIO_DOC
-          git add README.md machine-learning bioinformatics-engineering dna-methylation-analysis
-          test "$(git diff --cached --name-only | wc -l)" -eq 29
-          git diff --cached --stat
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Consolidate Docker projects and organize the computational biology portfolio'
-          git push origin HEAD:main
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: bioinformatics-engineering/devops/docker-compose
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate configuration and start services
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose up -d --build
+      - name: Verify PostgreSQL and Redis through Nginx
+        run: |
+          curl -fsS --retry 20 --retry-all-errors --retry-delay 3 http://127.0.0.1/health \
+            | jq -e '.status == "ok" and .db == "connected" and .redis == "connected"'
+      - name: Check that a cache hit preserves the counter
+        run: |
+          first=$(curl -fsS http://127.0.0.1/visits)
+          second=$(curl -fsS http://127.0.0.1/visits)
+          jq -en --argjson a "$first" --argjson b "$second" \
+            '$a.cached == false and $b.cached == true and $a.total == 1 and $b.total == $a.total'
+      - name: Show service status on failure
+        if: failure()
+        run: docker compose ps -a
+      - name: Stop services on the ephemeral runner
+        if: always()
+        run: docker compose down --volumes
