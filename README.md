@@ -1,2 +1,47 @@
-# mikhailshishmakov
-Algorithmic Biology, Machine Learning &amp; WetLab experience
+# Mikhail Shishmakov
+
+**Computational biology · Machine learning · Cellular immunology**
+
+I’m a master’s student in Algorithmic Biology at the Moscow Institute of Physics and Technology (MIPT). I hold a bachelor’s degree in Biology from Lomonosov Moscow State University. My work combines wet lab experience in cellular immunology with computational analysis of microscopy images and genomic data.
+
+## Projects
+
+[Machine Learning and Deep Learning](#machine-learning-and-deep-learning) · [Bioinformatics Pipelines and Software Engineering](#bioinformatics-pipelines-and-software-engineering) · [DNA Methylation Analysis](#dna-methylation-analysis)
+
+### Machine Learning and Deep Learning
+
+**BloodMNIST · Blood cell classification**
+
+I compared a baseline convolutional network, residual networks and AlexNet variants in PyTorch to classify blood cells from microscopy images. I selected a residual network at epoch 18 based on validation macro-F1 and kept that choice when another model scored slightly higher on the test set.
+
+| Validation macro-F1 | Test macro-F1 | Test accuracy |
+| ---: | ---: | ---: |
+| 97.16% | **96.41%** | **96.61%** |
+
+<details>
+<summary>Training and evaluation notes</summary>
+
+The selected model used SiLU activations and stochastic gradient descent. I trained each model with one random seed. The files I used lacked donor identifiers, so I could not verify whether any donors appeared in more than one split.
+
+</details>
+
+**Machine learning labs · MIPT**
+
+My lab assignments focus on training models, comparing their predictions and evaluating performance on held-out data.
+
+### Bioinformatics Pipelines and Software Engineering
+
+My coursework at MIPT covers genomic data analysis, workflow orchestration, web development and deployment.
+
+| Area | Work | Tools |
+| --- | --- | --- |
+| Sequencing pipelines | Aligned paired-end reads, called variants and assessed coverage on human chromosome 22. | BWA-MEM2, SAMtools, DeepVariant, SLURM |
+| Genomic data analysis | Examined variant quality, allele frequencies and relatedness in a family trio. | Hail, Python |
+| Workflow orchestration | Defined tasks and their dependencies in directed acyclic graphs. | Apache Airflow |
+| Web development | Connected URL routes to views for a prediction application. | Django, Python |
+| DevOps | [Containerized a Flask service](https://github.com/mikhailshish/devOps_homework2) with configurable settings and a health endpoint. | Docker, Flask |
+| DevOps | [Deployed a multi-service application locally](https://github.com/mikhailshish/docker_compose) with a reverse proxy, a persistent visit counter and cached responses. | Docker Compose, Nginx, PostgreSQL, Redis |
+
+### DNA Methylation Analysis
+
+This research is ongoing. The data, analysis code and unpublished results remain confidential.
