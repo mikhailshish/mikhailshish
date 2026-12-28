@@ -23,14 +23,14 @@ Use Python 3 and a Jupyter-compatible editor. Install the necessary packages:
 python -m pip install numpy pandas matplotlib seaborn scipy scikit-learn
 ```
 
-The saved outputs are available directly in the notebooks. To rerun them, supply the original datasets in the notebooks' working directory.
+The saved outputs are available directly in the notebooks. The four input datasets are included in [`data/`](data/). After cloning the repository, open these notebooks with `machine-learning/classical-machine-learning/` as the working directory and run the cells in order.
 
 | Required file | Used in |
 | --- | --- |
-| [Wine dataset (OpenML 187)](https://www.openml.org/d/187), saved as `dataset_wine.arff` | Labs 01 and 04 |
-| `3.txt` (course-provided regression dataset) | Lab 02 |
-| `chips.csv`, `geyser.csv` (course-provided datasets) | Lab 02; `chips.csv` in the recorded Lab 03 experiment |
+| [`data/dataset_wine.arff`](data/dataset_wine.arff) · [Wine dataset (OpenML 187)](https://www.openml.org/d/187) | Labs 01 and 04 |
+| [`data/3.txt`](data/3.txt) (course-provided regression dataset) | Lab 02 |
+| [`data/chips.csv`](data/chips.csv), [`data/geyser.csv`](data/geyser.csv) (course-provided datasets) | Lab 02; Chips in the recorded Lab 03 experiment |
 
-The original course data files are not included in this repository.
+See [dataset notes and attribution](data/README.md) for provenance and file details.
 
 [← Machine Learning and Deep Learning](../) · [Portfolio home](../../)
