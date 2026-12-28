@@ -2,7 +2,7 @@
 
 **Computational biology · Machine learning · Cell immunology and oncology**
 
-I’m a master’s student in Algorithmic Biology at the Moscow Institute of Physics and Technology (MIPT). I hold a bachelor’s degree in Biology from Lomonosov Moscow State University. My work combines wet lab experience in cellular immunology with computational analysis of microscopy images and genomic data.
+I’m a master’s student in Algorithmic Biology at the Moscow Institute of Physics and Technology (MIPT). I hold a bachelor’s degree in Biology from Lomonosov Moscow State University. My work combines wet lab experience with computational analysis of genomic data.
 
 ## Projects
 
