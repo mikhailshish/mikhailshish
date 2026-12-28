@@ -6,7 +6,7 @@ I’m a master’s student in Algorithmic Biology at the Moscow Institute of Phy
 
 ## Projects
 
-[Machine Learning and Deep Learning](#machine-learning-and-deep-learning) · [Bioinformatics Pipelines and Software Engineering](#bioinformatics-pipelines-and-software-engineering) · [DNA Methylation Analysis](#dna-methylation-analysis)
+[Machine Learning and Deep Learning](#machine-learning-and-deep-learning) · [Bioinformatics Pipelines and Software Engineering](#bioinformatics-pipelines-and-software-engineering) · [DNA Methylation Analysis](#dna-methylation-analysis) · [Biology and Scientific Communication](#biology-and-scientific-communication)
 
 ### Machine Learning and Deep Learning
 
@@ -45,3 +45,9 @@ My lab assignments focus on training models, comparing their predictions and eva
 ### DNA Methylation Analysis
 
 [Research status](https://github.com/mikhailshish/mikhailshish/tree/main/dna-methylation-analysis) · This project is ongoing. The data, analysis code and unpublished results remain confidential.
+
+### Biology and Scientific Communication
+
+**[Oncogenetics · An illustrated guide to cancer biology](biology/)** · [Read the handbook (PDF)](biology/oncogenetics/Oncogenetics.pdf)
+
+A 46-page English-language handbook that I compiled and designed based on Professor Natalia L. Lazarevich's course *Biology of the Tumor Cell* at Lomonosov Moscow State University. It organizes the molecular mechanisms of cancer into eleven illustrated chapters, with selected updates from the scientific literature through 2026.
