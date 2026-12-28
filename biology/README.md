@@ -10,7 +10,7 @@ A collection of educational resources, scientific notes, and projects that explo
 
 <a href="oncogenetics/Oncogenetics.pdf"><img src="oncogenetics/cover.png" alt="Cover of Oncogenetics: An illustrated guide to cancer biology" width="320"></a>
 
-[**Read the handbook (PDF)**](oncogenetics/Oncogenetics.pdf)
+[**Read the (downloadable) handbook (PDF)**](oncogenetics/Oncogenetics.pdf)
 
 | Format | Language | Length |
 | --- | --- | --- |
