@@ -10,7 +10,7 @@ I’m a master’s student in Algorithmic Biology at the Moscow Institute of Phy
 
 ### Machine Learning and Deep Learning
 
-**BloodMNIST · Blood cell classification**
+**[BloodMNIST · Blood cell classification](https://github.com/mikhailshish/mikhailshish/tree/main/machine-learning/bloodmnist-cnn)**
 
 I compared a baseline convolutional network, residual networks and AlexNet variants in PyTorch to classify blood cells from microscopy images. I selected a residual network at epoch 18 based on validation macro-F1 and kept that choice when another model scored slightly higher on the test set.
 
@@ -25,13 +25,13 @@ The selected model used SiLU activations and stochastic gradient descent. I trai
 
 </details>
 
-**Machine learning labs · MIPT**
+**[Machine learning labs · MIPT](https://github.com/mikhailshish/mikhailshish/tree/main/machine-learning/classical-machine-learning)**
 
 My lab assignments focus on training models, comparing their predictions and evaluating performance on held-out data.
 
 ### Bioinformatics Pipelines and Software Engineering
 
-My coursework at MIPT covers genomic data analysis, workflow orchestration, web development and deployment.
+[Coursework overview](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering) · [DevOps source code](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering/devops)
 
 | Area | Work | Tools |
 | --- | --- | --- |
@@ -39,9 +39,9 @@ My coursework at MIPT covers genomic data analysis, workflow orchestration, web 
 | Genomic data analysis | Examined variant quality, allele frequencies and relatedness in a family trio. | Hail, Python |
 | Workflow orchestration | Defined tasks and their dependencies in directed acyclic graphs. | Apache Airflow |
 | Web development | Connected URL routes to views for a prediction application. | Django, Python |
-| DevOps | [Containerized a Flask service](https://github.com/mikhailshish/devOps_homework2) with configurable settings and a health endpoint. | Docker, Flask |
-| DevOps | [Deployed a multi-service application locally](https://github.com/mikhailshish/docker_compose) with a reverse proxy, a persistent visit counter and cached responses. | Docker Compose, Nginx, PostgreSQL, Redis |
+| DevOps | [Containerized a Flask service](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering/devops/docker-flask) with configurable settings and a health endpoint. | Docker, Flask |
+| DevOps | [Deployed a multi-service application locally](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering/devops/docker-compose) with a reverse proxy, a persistent visit counter and cached responses. | Docker Compose, Nginx, PostgreSQL, Redis |
 
 ### DNA Methylation Analysis
 
-This research is ongoing. The data, analysis code and unpublished results remain confidential.
+[Research status](https://github.com/mikhailshish/mikhailshish/tree/main/dna-methylation-analysis) · This project is ongoing. The data, analysis code and unpublished results remain confidential.
