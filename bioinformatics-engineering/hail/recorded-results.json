@@ -1,0 +1,56 @@
+{
+  "description": "Selected aggregate fields from the recorded full-cohort audit. Hail inputs and run logs are external.",
+  "audit_mode": "full",
+  "audit_status": "PASS",
+  "hail": "0.2.140-1b30333664d7",
+  "reference": "HG38hs38d1",
+  "variant_rows": 9085153,
+  "samples": {
+    "HG002": {
+      "called": 8408770,
+      "call_rate": 0.9255507309563196,
+      "mean_gq": 38.39196968770592,
+      "defined_variant_dp_values": 6218991,
+      "mean_variant_dp": 56.66564833427159,
+      "exonic_het": 43761,
+      "exonic_hom_alt": 28195
+    },
+    "HG003": {
+      "called": 8412434,
+      "call_rate": 0.9259540263108392,
+      "mean_gq": 37.54239088519082,
+      "defined_variant_dp_values": 6104643,
+      "mean_variant_dp": 49.29208358293843,
+      "exonic_het": 43836,
+      "exonic_hom_alt": 27882
+    },
+    "HG004": {
+      "called": 8416341,
+      "call_rate": 0.9263840686007159,
+      "mean_gq": 38.2881009484418,
+      "defined_variant_dp_values": 6223890,
+      "mean_variant_dp": 56.61566174852062,
+      "exonic_het": 45160,
+      "exonic_hom_alt": 27493
+    }
+  },
+  "frequency_comparison": {
+    "loci": 9085153,
+    "mt_row_keys": 9085153,
+    "alt_keys": 9456232,
+    "zero_AN_alt_keys": 145653,
+    "expected_alt_keys": 9456232,
+    "rounding": "five significant digits",
+    "missing_AF": "NA"
+  },
+  "exon_overlap_rows": 143678,
+  "exon_totals": {
+    "het": 132757,
+    "hom_alt": 83570,
+    "diploid_hom_alt": 83570,
+    "haploid_alt": 0,
+    "SNP": 83625,
+    "indel": 16908
+  },
+  "king_input_rows": 4212758
+}

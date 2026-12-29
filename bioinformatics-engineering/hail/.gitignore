@@ -1,0 +1,35 @@
+# Local configuration and credentials
+.env
+.env.*
+config.local.sh
+
+# Inputs, environments and generated outputs
+/data/
+/software/
+/ref/
+/regions/
+/parts/
+/results/
+/audits/
+/cohort_analysis/annotation/
+/cohort_analysis/pilot/
+/cohort_analysis/full/
+/cohort_analysis/pilot-*/
+/cohort_analysis/regional-*/
+/cohort_analysis/full-*/
+*.bam
+*.bai
+*.cram
+*.crai
+*.vcf
+*.vcf.gz
+*.vcf.bgz
+*.tbi
+*.csi
+*.sif
+*.zip
+*.log
+slurm-*.out
+__pycache__/
+.venv/
+.DS_Store
