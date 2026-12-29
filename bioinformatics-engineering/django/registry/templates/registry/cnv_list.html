@@ -1,0 +1,42 @@
+{% extends 'registry/base.html' %}
+{% block title %}CNV · Реестр образцов{% endblock %}
+{% block content %}
+<h1>Анализы CNV</h1>
+<form class="filters panel" method="get">
+  <label>Образец
+    <select name="sample">
+      <option value="">Все образцы</option>
+      {% for sample in samples %}
+      <option value="{{ sample.pk }}"{% if sample.pk|stringformat:"s" == sample_pk %} selected{% endif %}>
+        {{ sample.code }} · {{ sample.participant.project.code }}/{{ sample.participant.code }}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <button>Применить</button>
+  <a href="{% url 'cnv_list' %}">Сбросить</a>
+</form>
+<section class="panel">
+  {% if page.object_list %}
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Образец</th><th scope="col">Анализ</th><th scope="col">Область</th><th scope="col">Сборка</th><th scope="col">Вызовы</th><th scope="col">Импорт</th></tr></thead>
+    <tbody>
+      {% for analysis in page %}
+      <tr>
+        <td><a href="{% url 'sample_detail' analysis.job.sample.pk %}">{{ analysis.job.sample.code }}</a></td>
+        <th scope="row"><a href="{% url 'cnv_detail' analysis.pk %}">{{ analysis.job.short_label }}</a></th>
+        <td>{{ analysis.scope }}</td><td>{{ analysis.assembly }}</td><td>{{ analysis.record_count }}</td><td>{{ analysis.imported_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<p>Завершённых анализов CNV по выбранным условиям пока нет.</p>{% endif %}
+  {% if page.has_other_pages %}
+  <nav class="pagination" aria-label="Страницы анализов CNV">
+    {% if page.has_previous %}<a href="?sample={{ sample_pk|urlencode }}&amp;page={{ page.previous_page_number }}">Назад</a>{% endif %}
+    <span>Страница {{ page.number }} из {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="?sample={{ sample_pk|urlencode }}&amp;page={{ page.next_page_number }}">Далее</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}

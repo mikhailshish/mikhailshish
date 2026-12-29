@@ -1,0 +1,66 @@
+{% extends 'registry/base.html' %}
+{% block title %}Обзор · Реестр образцов{% endblock %}
+{% block content %}
+<div class="hero">
+  <div>
+    <h1>Обзор результатов</h1>
+    <p>Образцы, запуски пайплайнов и прогнозы по генетическим маркерам.</p>
+  </div>
+  <a class="button" href="{% url 'sample_list' %}">Открыть реестр</a>
+</div>
+
+<dl class="metric-strip">
+  <div><dt>Образцы</dt><dd>{{ total }}</dd></div>
+  <div><dt>Запуски пайплайнов</dt><dd>{{ jobs }}</dd></div>
+  <div><dt>Прогнозы</dt><dd>{{ prediction_total }}</dd></div>
+</dl>
+
+<div class="overview-grid">
+  <section class="panel chart-panel" aria-labelledby="outcomes-title">
+    <div class="section-heading">
+      <h2 id="outcomes-title">Исходы прогнозов</h2>
+      <span class="quiet-label">Число прогнозов · {{ plotted_total }}</span>
+    </div>
+    <nav class="segments" aria-label="Фильтр по признаку">
+      <a href="{% url 'dashboard' %}"{% if not selected_marker %} aria-current="true"{% endif %}>Все признаки</a>
+      {% for marker, name in markers.items %}
+      <a href="?marker={{ marker }}"{% if selected_marker == marker %} aria-current="true"{% endif %}>{{ name }}</a>
+      {% endfor %}
+    </nav>
+    <ul class="barchart">
+      {% for row in rows %}
+      <li{% if row.outcome == unknown %} class="unknown-bar"{% endif %}>
+        <span>{{ row.outcome }}</span>
+        <meter min="0" max="{{ maximum }}" value="{{ row.count }}" aria-hidden="true"></meter>
+        <strong>{{ row.count }}</strong>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if not plotted_total %}<p class="muted">По выбранному признаку пока нет прогнозов.</p>{% endif %}
+  </section>
+
+  <aside class="panel recent-panel" aria-labelledby="recent-title">
+    <h2 id="recent-title">Недавно добавленные запуски</h2>
+    <ul class="record-list">
+      {% for job in recent_jobs %}
+      <li>
+        <a href="{% url 'job_detail' job.key %}">
+          <strong>{{ job.sample.code }}</strong>
+          <span>{{ job.short_label }}</span>
+        </a>
+      </li>
+      {% empty %}<li class="muted">Импортированных запусков пока нет.</li>{% endfor %}
+    </ul>
+  </aside>
+</div>
+
+<section class="panel" aria-labelledby="workflow-title">
+  <h2 id="workflow-title">Прослеживаемость результата</h2>
+  <ol class="workflow">
+    <li><a href="{% url 'sample_list' %}"><strong>Образец</strong><span>Переход к реестру</span></a></li>
+    <li><strong>Библиотека</strong><span>Входные файлы образца</span></li>
+    <li><strong>Запуск</strong><span>Пайплайн и его результаты</span></li>
+    <li><strong>Прогноз</strong><span>Маркер и доказательство</span></li>
+  </ol>
+</section>
+{% endblock %}

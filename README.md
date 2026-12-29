@@ -46,7 +46,7 @@ I used bootstrap resampling to compare the Shapiro–Wilk and Anderson–Darling
 | Sequencing pipelines | Aligned paired-end reads, called variants and assessed coverage on human chromosome 22. | BWA-MEM2, SAMtools, DeepVariant, SLURM |
 | [Genomic data analysis · GIAB trio](bioinformatics-engineering/hail/) · November 2026 | Built a whole-genome Hail VDS and MatrixTable, evaluated relatedness and independently audited 9.46 million ALT-level frequency records. | Hail, DeepVariant, Python, SLURM |
 | Workflow orchestration | Defined tasks and their dependencies in directed acyclic graphs. | Apache Airflow |
-| Web development | Connected URL routes to views for a prediction application. | Django, Python |
+| [Genomic sample and variant registry](bioinformatics-engineering/django/) · December 2026 | Built a Django registry for genomic pipeline outputs, VCF/gVCF genotype evidence, versioned marker interpretations and authenticated sample/run dashboards. | Django, PostgreSQL, pysam, Python |
 | DevOps | [Containerized a Flask service](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering/devops/docker-flask) with configurable settings and a health endpoint. | Docker, Flask |
 | DevOps | [Deployed a multi-service application locally](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering/devops/docker-compose) with a reverse proxy, a persistent visit counter and cached responses. | Docker Compose, Nginx, PostgreSQL, Redis |
 

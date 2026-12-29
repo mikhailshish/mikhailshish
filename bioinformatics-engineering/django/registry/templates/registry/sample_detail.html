@@ -1,0 +1,26 @@
+{% extends 'registry/base.html' %}
+{% block title %}{{ sample.code }} · Реестр образцов{% endblock %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Путь к образцу"><a href="{% url 'sample_list' %}">Образцы</a><span aria-current="page">{{ sample.code }}</span></nav>
+<div class="page-heading"><h1>{{ sample.code }}</h1>
+  {% if perms.registry.change_sample %}<a class="button" href="{% url 'sample_edit' sample.pk %}">Изменить описание</a>{% endif %}
+</div>
+<section class="panel">
+  <dl class="entry-data"><dt>Проект</dt><dd>{{ sample.participant.project.name }}</dd><dt>Участник</dt><dd>{{ sample.participant.code }}</dd>
+  <dt>Описание</dt><dd>{{ sample.description|default:"Описание отсутствует"|linebreaksbr }}</dd></dl>
+</section>
+<section class="panel">
+  <h2>Библиотеки</h2>
+  {% for library in sample.libraries.all %}
+  <h3>{{ library.code }}</h3>
+  <ul class="item-list">{% for file in library.files.all %}<li>{{ file.role }} · <code>{{ file.path }}</code></li>
+  {% empty %}<li>Файлы библиотеки отсутствуют в реестре.</li>{% endfor %}</ul>
+  {% empty %}<p>Сведения о библиотеках отсутствуют.</p>{% endfor %}
+</section>
+<section class="panel">
+  <h2>Запуски</h2>
+  <p><a href="{% url 'cnv_list' %}?sample={{ sample.pk }}">Анализы CNV образца</a></p>
+  <ul class="record-list">{% for job in sample.jobs.all %}<li><a href="{% url 'job_detail' job.key %}"><strong>{{ job.short_label }}</strong><span>Версия {{ job.pipeline.version }}</span></a></li>
+  {% empty %}<li>Запуски отсутствуют.</li>{% endfor %}</ul>
+</section>
+{% endblock %}

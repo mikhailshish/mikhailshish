@@ -1,0 +1,126 @@
+{% extends 'registry/base.html' %}
+{% block title %}{{ job.sample.code }} · {{ job.short_label }}{% endblock %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Путь к запуску">
+  <a href="{% url 'sample_list' %}">Образцы</a>
+  <a href="{% url 'sample_detail' job.sample_id %}">{{ job.sample.code }}</a>
+  <span aria-current="page">Запуск</span>
+</nav>
+<div class="detail-heading">
+  <div>
+    <h1>{{ job.sample.code }} · {{ job.short_label }}</h1>
+    <p class="subtitle">{{ job.pipeline }} · {{ job.sample.participant.project.name }}</p>
+  </div>
+  <span class="status">{% if job.status == "imported" %}Импортирован{% else %}{{ job.status }}{% endif %}</span>
+</div>
+
+<section class="panel" aria-labelledby="provenance-title">
+  <div class="section-heading">
+    <h2 id="provenance-title">Цепочка происхождения</h2>
+    <a href="#genotypes">Перейти к генотипам</a>
+  </div>
+  <ol class="workflow">
+    <li><a href="{% url 'sample_detail' job.sample_id %}"><strong>Образец</strong><span>{{ job.sample.code }}</span></a></li>
+    <li><a href="#selected-libraries"><strong>Библиотеки</strong><span>{% for library in job.libraries.all %}{{ library.code }}{% if not forloop.last %}, {% endif %}{% empty %}Нет сведений{% endfor %}</span></a></li>
+    <li><a href="#job-files"><strong>Запуск</strong><span>{{ job.pipeline }}</span></a></li>
+    <li><a href="#predictions"><strong>Прогнозы</strong><span>{{ predictions|length }}</span></a></li>
+  </ol>
+</section>
+
+<section class="panel" id="predictions">
+  <h2>Прогнозы по маркерам</h2>
+  <div class="result-grid">
+    {% for prediction in predictions %}
+    <article class="result">
+      <p class="muted"><code>{{ prediction.trait.marker }}</code> · {{ prediction.coordinate.assembly }} {{ prediction.coordinate.contig }}:{{ prediction.coordinate.position|stringformat:"d" }}</p>
+      <h3>{{ prediction.trait.name }}</h3>
+      <p class="outcome{% if prediction.outcome == unknown %} uncertain{% endif %}">{{ prediction.outcome }}</p>
+      {% if prediction.evidence.bases %}
+      <p class="genotype-label"><span>Генотип</span><strong>{{ prediction.evidence.bases|join:" / " }}</strong></p>
+      {% endif %}
+      {% if prediction.reason %}<p class="reason">{{ prediction.reason }}</p>{% endif %}
+      {% if prediction.trait.marker == "rs4988235" %}<p class="muted disclosure-note">Ассоциация зависит от популяции. Этот маркер оценивает сохранение экспрессии лактазы; клинические симптомы требуют отдельной оценки.</p>{% endif %}
+      <details class="evidence">
+        <summary>Доказательство и источник</summary>
+        {% if prediction.evidence.type %}
+        <dl class="entry-data">
+          <dt>Основание</dt><dd>{{ prediction.evidence.type }}</dd>
+          <dt>Интервал</dt><dd>{{ prediction.evidence.pos|stringformat:"d" }}–{{ prediction.evidence.end|stringformat:"d" }}</dd>
+          <dt>Фильтр</dt><dd>{{ prediction.evidence.filter|join:", "|default:"." }}</dd>
+        </dl>
+        <dl class="quality-grid">
+          <div>
+            <dt><span>GQ</span><small>Качество генотипа</small></dt>
+            <dd>{{ prediction.evidence.gq|default_if_none:"—" }}</dd>
+            <dd class="muted">Порог ≥ {{ min_gq }}</dd>
+          </div>
+          <div>
+            <dt><span>{{ prediction.evidence.depth_field }}</span>
+              <small>{% if prediction.evidence.depth_field == "MIN_DP" %}Минимальная глубина блока{% else %}Глубина чтения{% endif %}</small>
+            </dt>
+            <dd>{{ prediction.evidence.depth|default_if_none:"—" }}</dd>
+            <dd class="muted">Порог ≥ {{ min_depth }}</dd>
+          </div>
+        </dl>
+        {% endif %}
+        {% if prediction.source %}<p>Файл <code>{{ prediction.source.path }}</code></p>{% else %}<p>Связанный файл отсутствует.</p>{% endif %}
+        <p class="muted">Версия правила {{ prediction.rule_version }}</p>
+      </details>
+    </article>
+    {% empty %}<p>Прогнозы пока отсутствуют.</p>{% endfor %}
+  </div>
+</section>
+
+<div class="overview-grid">
+  <section class="panel" id="job-files">
+    <h2>Данные запуска</h2>
+    {% if job.notes %}<p>{{ job.notes|linebreaksbr }}</p>{% endif %}
+    <h3 id="selected-libraries">Выбранные библиотеки</h3>
+    <ul class="item-list">{% for library in job.libraries.all %}<li>{{ library.code }}</li>{% empty %}<li>Сведения отсутствуют.</li>{% endfor %}</ul>
+    <h3>Файлы</h3>
+    <ul class="item-list">{% for file in job.files.all %}<li><span class="file-role">{{ file.role }}</span> <code>{{ file.path }}</code></li>{% empty %}<li>Сведения о файлах отсутствуют.</li>{% endfor %}</ul>
+  </section>
+  <section class="panel">
+    <h2>Пайплайн и QC</h2>
+    <h3>Шаги пайплайна</h3>
+    <ol class="step-list">{% for step in job.pipeline.steps.all %}<li>{{ step.name }}</li>{% empty %}<li>Шаги отсутствуют в реестре.</li>{% endfor %}</ol>
+    <h3>Показатели QC</h3>
+    {% if job.qc %}
+    <dl class="stacked-data">{% for key, value in job.qc.items %}<div><dt>{{ key }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>
+    {% else %}<p>Показатели отсутствуют.</p>{% endif %}
+  </section>
+</div>
+
+<section class="panel" id="genotypes">
+  <h2>Выборка генотипов</h2>
+  <p class="muted">До {{ job.genotype_limit }} прошедших фильтр нереференсных биаллельных SNP из начала VCF и подходящие целевые вызовы. Позиции начинаются с 1.</p>
+  {% if contig_counts %}
+  <section class="contig-chart" aria-labelledby="contig-chart-title">
+    <div class="section-heading">
+      <h3 id="contig-chart-title">Число генотипов по контигам</h3>
+      <a href="{% url 'job_detail' job.key %}#genotypes">Показать все генотипы</a>
+    </div>
+    <p class="quiet-label">Выберите контиг, чтобы отфильтровать таблицу.</p>
+    <ul class="barchart">
+      {% for row in contig_counts %}
+      <li>
+        <a href="?contig={{ row.coordinate__contig|urlencode }}#genotypes"{% if row.coordinate__contig == selected_contig %} aria-current="true"{% endif %}><code>{{ row.coordinate__contig }}</code></a>
+        <meter min="0" max="{{ contig_maximum }}" value="{{ row.count }}" aria-hidden="true"></meter>
+        <strong>{{ row.count }}</strong>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  {% if genotypes %}
+  <div class="scroll"><table>
+    <caption>{% if selected_contig %}Генотипы на {{ selected_contig }}{% else %}Генотипы всей сохранённой выборки{% endif %}</caption>
+    <thead><tr><th scope="col">Координата</th><th scope="col">REF</th><th scope="col">Генотип</th></tr></thead>
+    <tbody>{% for gt in genotypes %}<tr>
+      <th scope="row"><code>{{ gt.coordinate.contig }}:{{ gt.coordinate.position|stringformat:"d" }}</code></th>
+      <td>{{ gt.coordinate.ref }}</td><td><code>{{ gt.allele1.base }}{% if gt.phased %}|{% else %}/{% endif %}{{ gt.allele2.base }}</code></td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p>В выборке нет подходящих генотипов.</p>{% endif %}
+</section>
+{% endblock %}

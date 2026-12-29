@@ -1,0 +1,23 @@
+digraph Registry {
+    graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.42", ranksep="0.40", splines=ortho, outputorder=edgesfirst, dpi=185]
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#8274B8", fontcolor="#252A45", fillcolor="#F1EFFA", penwidth=1.2, margin="0.19,0.12"]
+    edge [color="#666B80", arrowsize=0.72, penwidth=1.25]
+    A [label=<<B>Genomic pipeline outputs</B><BR/>JSON manifest + indexed VCF / gVCF<BR/>+ GRCh38 FASTA>, fillcolor="#E9E6F7"]
+    B [label=<<B>Django management commands</B><BR/>Validate artifacts and sample identity<BR/>Read indexed variants with pysam>]
+    C [label=<<B>Genotype selection and trait rules</B><BR/>Quality thresholds, VCF / gVCF evidence<BR/>Versioned predictions>]
+    D [label=<<B>Django ORM</B><BR/>Projects, samples, libraries, runs,<BR/>genotypes, predictions and evidence>, fillcolor="#E5E1F7"]
+    DB [shape=cylinder, label=<<B>Relational database</B><BR/>PostgreSQL / SQLite>, color="#619379", fillcolor="#DFEFE7"]
+    U [label=<<B>Browser / authorized user</B><BR/>Login, search, filters and forms>, fillcolor="#E9E6F7"]
+    V [label=<<B>Django URLs, views and forms</B><BR/>Session, group permissions and CSRF>]
+    W [label=<<B>Server-rendered HTML + CSS</B><BR/>Dashboard, sample and run detail pages>, fillcolor="#ECF5F5", color="#6C9FA2"]
+    X [label=<<B>CNV importer (later assignment)</B><BR/>Authenticated JSON + TSV API<BR/>Validated, transactional import>, fillcolor="#FFF4E4", color="#BC925D"]
+    A -> B -> C -> D -> DB
+    U -> V
+    V -> D [dir=both]
+    V -> W
+    X -> D [style=dashed]
+    {rank=same; A; U}
+    {rank=same; B; V}
+    {rank=same; C; W}
+    {rank=same; D; X}
+}

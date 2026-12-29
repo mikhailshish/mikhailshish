@@ -1,0 +1,35 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Реестр образцов{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'registry/site.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="shell toolbar">
+      <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark" aria-hidden="true"></span>Реестр образцов</a>
+      {% if user.is_authenticated %}
+      {% with route=request.resolver_match.url_name %}
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="{% url 'dashboard' %}"{% if route == "dashboard" %} aria-current="page"{% endif %}>Обзор</a>
+        <a href="{% url 'sample_list' %}"{% if route == "sample_list" %} aria-current="page"{% elif route == "sample_detail" or route == "sample_edit" or route == "job_detail" %} aria-current="location"{% endif %}>Образцы</a>
+        {% if perms.registry.view_sample %}<a href="{% url 'cnv_list' %}"{% if route == "cnv_list" %} aria-current="page"{% elif route == "cnv_detail" %} aria-current="location"{% endif %}>CNV</a>{% endif %}
+        {% if user.is_staff %}<a href="{% url 'admin:index' %}">Управление</a>{% endif %}
+      </nav>
+      {% endwith %}
+      <form class="logout" method="post" action="{% url 'logout' %}">
+        {% csrf_token %}<button class="secondary">Выйти</button>
+      </form>
+      {% endif %}
+    </div>
+  </header>
+  <main class="shell main" id="main">
+    {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

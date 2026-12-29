@@ -1,6 +1,6 @@
 # Bioinformatics Pipelines and Software Engineering
 
-My MIPT coursework connects genomic analysis with workflow automation and software deployment. The DevOps and GIAB/Hail projects include source code and execution instructions. The other sections summarize coursework.
+My MIPT coursework connects genomic analysis with workflow automation and software deployment. The DevOps, GIAB/Hail and Django projects include source code and execution instructions. The other sections summarize coursework.
 
 | Area | Focus |
 | --- | --- |
@@ -8,6 +8,6 @@ My MIPT coursework connects genomic analysis with workflow automation and softwa
 | [Sequencing pipelines](genomic-pipelines/) | Read alignment, variant calling and coverage assessment |
 | [Whole-genome trio analysis with Hail](hail/) · November 2026 | GIAB benchmark, DeepVariant gVCFs, VDS, MatrixTable, sample QC, allele frequencies, exonic variation, KING and a full-cohort audit |
 | [Workflow orchestration](airflow/) | Task dependencies in Apache Airflow |
-| [Web development](django/) | URL routing and prediction views |
+| [Genomic Sample and Variant Registry (Django)](django/) · December 2026 | Genomic metadata, VCF/gVCF import, evidence-backed marker interpretation, permissions, dashboard and later CNV integration |
 
 [Portfolio](../)
