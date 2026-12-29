@@ -66,7 +66,7 @@ The skipped test requires PostgreSQL to exercise concurrent CNV imports. Results
 
 ## Later CNV integration
 
-The source snapshot also includes the subsequent assignment's [CNV import API](registry/cnv_api.py), [validation logic](registry/cnv.py) and authenticated CNV pages. The API validates the checksum of a submitted TSV, genomic intervals, event types and record counts, and uses an atomic import supporting identical replay. The Homework 11 figures above relate to the genotype and trait registry rather than this later extension.
+The source snapshot also includes the subsequent assignment's [CNV import API](registry/cnv_api.py), [validation logic](registry/cnv.py) and authenticated CNV pages. The API validates the checksum of a submitted TSV, genomic intervals, event types and record counts, and uses an atomic import supporting identical replay. The Homework 11 figures above relate to the genotype and trait registry rather than this later extension. See the [companion Airflow CNV pipeline](../airflow/) for the orchestration layer, integrated deployment and recorded CNV results.
 
 ## Run locally
 

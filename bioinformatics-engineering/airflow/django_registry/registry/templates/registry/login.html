@@ -1,0 +1,13 @@
+{% extends 'registry/base.html' %}
+{% block title %}Вход · Реестр образцов{% endblock %}
+{% block content %}
+<section class="panel login">
+  <h1>Вход в реестр</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button>Войти</button>
+  </form>
+</section>
+{% endblock %}

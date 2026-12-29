@@ -1,0 +1,23 @@
+# The Linux host executes the Celery worker with its unprivileged Singularity.
+# The other Airflow services retain their upstream Compose architecture.
+x-task-paths: &task-paths
+  HW12_DATA_ROOT: ${HW12_DATA_ROOT:-${HW12_HOST_PROJECT:?set HW12_HOST_PROJECT}/data}
+  HW12_RESULTS: ${HW12_HOST_PROJECT:?set HW12_HOST_PROJECT}/.runtime/results
+  HW12_IMAGES: ${HW12_HOST_PROJECT}/.runtime/images
+  HW12_SCRIPTS: ${HW12_HOST_PROJECT}/scripts
+  HW12_MANIFEST: ${HW12_HOST_PROJECT}/manifests/samples.json
+  HW12_ENABLE_SMOKE: "${HW12_ENABLE_SMOKE:-0}"
+
+services:
+  airflow-worker:
+    profiles: [unused-container-worker]
+  airflow-dag-processor:
+    environment: *task-paths
+  postgres:
+    command: ["postgres", "-c", "unix_socket_directories=/var/run/postgresql,/run/hw12"]
+    volumes:
+      - ./.runtime/sockets/postgres:/run/hw12
+  redis:
+    command: ["redis-server", "--unixsocket", "/run/hw12/redis.sock", "--unixsocketperm", "777"]
+    volumes:
+      - ./.runtime/sockets/redis:/run/hw12

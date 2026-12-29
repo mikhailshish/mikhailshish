@@ -1,0 +1,68 @@
+x-hw12-airflow: &hw12-airflow
+  build:
+    context: .
+  environment:
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+
+services:
+  airflow-apiserver:
+    <<: *hw12-airflow
+    ports: !override
+      - "127.0.0.1:${AIRFLOW_WEB_PORT:?set AIRFLOW_WEB_PORT}:8080"
+  airflow-scheduler:
+    <<: *hw12-airflow
+  airflow-dag-processor:
+    <<: *hw12-airflow
+  airflow-triggerer:
+    <<: *hw12-airflow
+  airflow-init:
+    <<: *hw12-airflow
+    entrypoint: ["/entrypoint"]
+    command: ["airflow", "version"]
+    user: "${AIRFLOW_UID:?generate .env}:0"
+  airflow-cli:
+    <<: *hw12-airflow
+  flower:
+    <<: *hw12-airflow
+    ports: !override
+      - "127.0.0.1:${FLOWER_PORT:-49382}:5555"
+
+  registry-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: registry
+      POSTGRES_USER: registry
+      POSTGRES_PASSWORD: ${REGISTRY_DB_PASSWORD:?generate .env}
+    volumes:
+      - registry-db-volume:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  registry:
+    build:
+      context: ./django_registry
+      dockerfile: ../Dockerfile.registry
+    image: hw12-registry:local
+    environment:
+      REGISTRY_PRODUCTION: "1"
+      REGISTRY_ALLOWED_HOSTS: "localhost,127.0.0.1,registry"
+      REGISTRY_DB: registry
+      REGISTRY_DB_HOST: registry-db
+      REGISTRY_DB_PORT: "5432"
+      REGISTRY_DB_USER: registry
+      REGISTRY_DB_PASSWORD: ${REGISTRY_DB_PASSWORD:?generate .env}
+      REGISTRY_SECRET_KEY: ${REGISTRY_SECRET_KEY:?generate .env}
+      REGISTRY_CNV_IMPORT_USER: cnv-importer
+      REGISTRY_CNV_IMPORT_TOKEN_SHA256: ${REGISTRY_CNV_IMPORT_TOKEN_SHA256:?generate .env}
+    volumes:
+      - ./manifests/samples.json:/app/samples.json:ro
+    ports:
+      - "127.0.0.1:${REGISTRY_WEB_PORT:?set REGISTRY_WEB_PORT}:8000"
+    depends_on:
+      registry-db:
+        condition: service_healthy
+
+volumes:
+  registry-db-volume:

@@ -1,0 +1,28 @@
+[project]
+name = "hw12-pipeline"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "apache-airflow==3.4.0",
+  "apache-airflow-providers-http==6.3.0",
+  "apache-airflow-providers-singularity==3.9.5",
+  "spython==0.3.14",
+  "pysam==0.23.3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.15,<1", "ty>=0.0.1,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ty.environment]
+python-version = "3.12"

@@ -1,0 +1,109 @@
+{% extends 'registry/base.html' %}
+{% block title %}{{ analysis.job.sample.code }} · CNV{% endblock %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Путь к анализу"><a href="{% url 'cnv_list' %}">Анализы CNV</a><span aria-current="page">{{ analysis.job.sample.code }}</span></nav>
+<h1>CNV образца {{ analysis.job.sample.code }}</h1>
+<section class="panel" aria-label="Сведения об анализе">
+  <dl class="entry-data">
+    <dt>Образец</dt><dd><a href="{% url 'sample_detail' analysis.job.sample.pk %}">{{ analysis.job.sample.code }}</a></dd>
+    <dt>Участник</dt><dd>{{ analysis.job.sample.participant.code }}</dd>
+    <dt>Проект</dt><dd>{{ analysis.job.sample.participant.project.name }}</dd>
+    <dt>Запуск</dt><dd><a href="{% url 'job_detail' analysis.job.key %}">{{ analysis.job.short_label }}</a></dd>
+    <dt>Инструмент</dt><dd>CNVpytor {{ analysis.caller_version }}</dd>
+    <dt>Сборка</dt><dd>{{ analysis.assembly }}</dd>
+    <dt>Область</dt><dd>{{ analysis.scope }}</dd>
+    <dt>Размер бина</dt><dd>{{ analysis.bin_size }} п. н.</dd>
+    <dt>Импорт</dt><dd>{{ analysis.imported_at }}</dd>
+    <dt>Вызовы CNV</dt><dd>{{ analysis.record_count }}</dd>
+  </dl>
+  <details class="evidence">
+    <summary>Происхождение данных</summary>
+    <dl class="entry-data">
+      <dt>Отпечаток анализа</dt><dd><code>{{ analysis.fingerprint }}</code></dd>
+      <dt>SHA-256 TSV</dt><dd><code>{{ analysis.tsv_sha256 }}</code></dd>
+      <dt>SHA-256 VCF</dt><dd><code>{{ analysis.vcf_sha256 }}</code></dd>
+    </dl>
+  </details>
+</section>
+{% if analysis.record_count %}
+<form class="filters panel" method="get">
+  <label>Хромосома <select name="chrom">
+    <option value="">Все</option>
+    {% for chrom in chromosomes %}<option{% if chrom == chrom_choice %} selected{% endif %}>{{ chrom }}</option>{% endfor %}
+  </select></label>
+  <label>Тип <select name="type">
+    <option value="">Все</option>
+    {% for code, label in types %}<option value="{{ code }}"{% if code == type_choice %} selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select></label>
+  <button>Применить</button>
+  <a href="{% url 'cnv_detail' analysis.pk %}">Сбросить</a>
+</form>
+{% endif %}
+<aside class="panel" aria-labelledby="cnv-metric-guide">
+  <h2 id="cnv-metric-guide">Как читать метрики</h2>
+  <dl class="entry-data">
+    <dt>Глубина (RD)</dt>
+    <dd>Отношение покрытия участка к базовому уровню. Значение около 1 соответствует фону. Пониженная глубина характерна для делеции (DEL), повышенная — для дупликации (DUP).</dd>
+    <dt>E-value 1–4</dt>
+    <dd>Статистические оценки отклонения глубины от фона. Чем меньше значение, тем сильнее свидетельство отклонения. Метрики 1–2 учитывают весь интервал, 3–4 — его центральную часть.</dd>
+    <dt>Качество</dt>
+    <dd><code>Q0</code> — доля чтений с нулевым качеством выравнивания. <code>pN</code> — доля неопределённых оснований N в референсе. <code>dG</code> — расстояние до ближайшего пробела в референсе.</dd>
+  </dl>
+  <p class="quiet-label"><a href="https://abyzovlab.github.io/CNVpytor-course/data-import.html">Описание метрик в руководстве CNVpytor</a></p>
+</aside>
+<section class="panel" aria-labelledby="cnv-calls">
+  <h2 id="cnv-calls">Вызовы CNV</h2>
+  {% if page.object_list %}
+  <p class="muted">Координаты начинаются с 1 и включают обе границы интервала.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Хромосома</th><th scope="col">Начало</th><th scope="col">Конец</th><th scope="col">Размер, п. н.</th><th scope="col">Тип</th><th scope="col">Нормализованная глубина</th><th scope="col">Метрики</th></tr></thead>
+    <tbody>
+      {% for call, metric_groups in call_rows %}
+      <tr>
+        <th scope="row">{{ call.chrom }}</th><td>{{ call.start }}</td><td>{{ call.end }}</td><td>{{ call.size_bp }}</td>
+        <td>{{ call.cnv_type }}</td><td>{{ call.rd_ratio }}</td>
+        <td>
+          {% if metric_groups %}
+          <button type="button" class="metrics-toggle" popovertarget="metrics-{{ call.pk }}"
+                  aria-label="Метрики {{ call.chrom }} {{ call.start }}–{{ call.end }} ({{ call.cnv_type }})">Открыть</button>
+          <div class="cnv-metrics" id="metrics-{{ call.pk }}" popover role="dialog"
+               aria-labelledby="metrics-title-{{ call.pk }}" aria-describedby="metrics-call-{{ call.pk }}">
+            <header class="cnv-metrics-header">
+              <div>
+                <h3 id="metrics-title-{{ call.pk }}">Метрики вызова</h3>
+                <p id="metrics-call-{{ call.pk }}">{{ call.chrom }} · {{ call.start }}–{{ call.end }} · {{ call.cnv_type }}</p>
+              </div>
+              <button type="button" class="metrics-toggle" popovertarget="metrics-{{ call.pk }}"
+                      popovertargetaction="hide" autofocus>Закрыть</button>
+            </header>
+            <div class="cnv-metrics-groups">
+              {% for group, metrics in metric_groups %}
+              <section class="cnv-metrics-group">
+                <h4>{{ group }}</h4>
+                <dl>
+                  {% for name, display, exact in metrics %}
+                  <div><dt>{{ name }}</dt><dd{% if display != exact and exact %} title="{{ exact }}"{% endif %}>{{ display }}</dd></div>
+                  {% endfor %}
+                </dl>
+              </section>
+              {% endfor %}
+            </div>
+          </div>
+          {% else %}—{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% elif not analysis.record_count %}
+  <p>Анализ завершён. Обнаружено 0 CNV.</p>
+  {% else %}<p>По выбранным условиям вызовов нет.</p>{% endif %}
+  {% if page.has_other_pages %}
+  <nav class="pagination" aria-label="Страницы вызовов CNV">
+    {% if page.has_previous %}<a href="?{% if filters %}{{ filters }}&amp;{% endif %}page={{ page.previous_page_number }}">Назад</a>{% endif %}
+    <span>Страница {{ page.number }} из {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a href="?{% if filters %}{{ filters }}&amp;{% endif %}page={{ page.next_page_number }}">Далее</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}

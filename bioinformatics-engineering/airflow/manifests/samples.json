@@ -1,0 +1,27 @@
+{
+  "assembly": "GRCh38",
+  "reference": "reference/genome.fa",
+  "samples": {
+    "HG002": {
+      "project_code": "giab-cnv",
+      "participant_code": "HG002",
+      "sample_code": "HG002",
+      "bam": "bam/HG002.GRCh38.60x.1.bam",
+      "bai": "bam/HG002.GRCh38.60x.1.bam.bai"
+    },
+    "HG003": {
+      "project_code": "giab-cnv",
+      "participant_code": "HG003",
+      "sample_code": "HG003",
+      "bam": "bam/HG003.GRCh38.60x.1.bam",
+      "bai": "bam/HG003.GRCh38.60x.1.bam.bai"
+    },
+    "HG004": {
+      "project_code": "giab-cnv",
+      "participant_code": "HG004",
+      "sample_code": "HG004",
+      "bam": "bam/HG004.GRCh38.60x.1.bam",
+      "bai": "bam/HG004.GRCh38.60x.1.bam.bai"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{% extends 'registry/base.html' %}
+{% block title %}Редактирование {{ sample.code }} · Реестр образцов{% endblock %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Путь к форме"><a href="{% url 'sample_list' %}">Образцы</a><a href="{% url 'sample_detail' sample.pk %}">{{ sample.code }}</a><span aria-current="page">Описание</span></nav>
+<h1>Описание образца</h1>
+<form class="panel" method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button>Сохранить</button>
+</form>
+{% endblock %}

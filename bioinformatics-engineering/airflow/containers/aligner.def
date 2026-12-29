@@ -1,0 +1,15 @@
+Bootstrap: docker
+From: debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+
+%labels
+    Tool bwa
+    Version 0.7.17
+
+%post
+    set -eu
+    apt-get update
+    apt-get install -y --no-install-recommends bwa=0.7.17-7+b2 samtools=1.16.1-1 time
+    rm -rf /var/lib/apt/lists/*
+
+%test
+    samtools --version | grep -Fx 'samtools 1.16.1'
