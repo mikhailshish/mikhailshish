@@ -1,6 +1,6 @@
 # Adult Income Classification
 
-**MIPT Digital Department · 2026**
+**MIPT Digital Department · May 2026 Mikhail Shishmakov**
 
 A classical machine learning project comparing k-nearest neighbors (kNN) and decision trees on a binary income classification task. I investigated how feature preprocessing, hyperparameter selection and principal component analysis (PCA) affect the performance of both classifiers.
 
