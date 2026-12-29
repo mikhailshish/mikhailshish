@@ -33,6 +33,10 @@ Four lab notebooks cover nonparametric regression with Nadaraya–Watson kernel 
 
 I compared k-nearest neighbors and decision trees, tuned their hyperparameters using stratified cross-validation, and examined the effect of PCA on the UCI Adult benchmark. The selected decision tree achieved **84.38% test accuracy**.
 
+**[Biostatistics and Statistical Computing · MIPT](machine-learning/biostatistics/)** · March 2026
+
+I used bootstrap resampling to compare the Shapiro–Wilk and Anderson–Darling normality tests across different sample sizes and significance levels, illustrating why small samples can obscure departures from normality.
+
 ### Bioinformatics Pipelines and Software Engineering
 
 [Coursework overview](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering) · [DevOps source code](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering/devops)
