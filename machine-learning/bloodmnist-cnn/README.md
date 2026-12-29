@@ -1,6 +1,6 @@
-# BloodMNIST · Blood cell classification with CNNs
+# BloodMNIST · Blood cell classification with CNNs Mikhail Shishmakov 
 
-**Project period: October–December 2026**
+**Project period: October–December 2026** 
 
 I developed and evaluated convolutional neural networks that classify individual blood cells in microscopy images. The project compares a simple CNN, four configurations of a custom residual CNN, and three transfer-learning configurations of ImageNet-pretrained AlexNet.
 
