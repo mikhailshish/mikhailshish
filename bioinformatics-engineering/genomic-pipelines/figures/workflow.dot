@@ -1,0 +1,25 @@
+digraph WGS {
+  graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.30", ranksep="0.36", splines=ortho, outputorder=edgesfirst, dpi=185]
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#8274B8", fontcolor="#252A45", fillcolor="#F1EFFA", penwidth=1.2, margin="0.19,0.12"]
+  edge [color="#666B80", arrowsize=0.72, penwidth=1.25]
+  A [label=<<B>Paired-end Illumina FASTQ</B><BR/>R1 / R2, read groups and libraries>, fillcolor="#E9E6F7"]
+  M [label=<<B>Input validation and manifest</B><BR/>Pair chunks, select groups and track inputs>]
+  R [label=<<B>GRCh38 reference FASTA</B><BR/>BWA-MEM2 index>, fillcolor="#E9E6F7"]
+  L [label=<<B>Slurm job array: alignment</B><BR/>BWA-MEM2 + SAMtools<BR/>Read-group BAMs: fixmate and coordinate sort>]
+  C [label=<<B>Merge and mark duplicates</B><BR/>Whole-genome BAM + BAI index>, fillcolor="#E5E1F7"]
+  X [label=<<B>Extract selected contig</B><BR/>Regional BAM + index (default chr22)>]
+  D [label=<<B>DeepVariant (WGS model)</B><BR/>SNP / indel VCF + index>, fillcolor="#ECF5F5", color="#6C9FA2"]
+  S [label=<<B>ExpansionHunter (optional)</B><BR/>STR genotype VCF and JSON>, fillcolor="#ECF5F5", color="#6C9FA2"]
+  H [label=<<B>hap.py (optional)</B><BR/>Sample-matched GIAB truth comparison>, fillcolor="#FFF4E4", color="#BC925D"]
+  Q [label=<<B>Final QC report</B><BR/>Coverage, FILTER counts, artifacts<BR/>and optional benchmark summary>, fillcolor="#DFEFE7", color="#619379"]
+  A -> M -> L -> C -> X
+  R -> L
+  X -> D
+  X -> S
+  D -> H [style=dashed]
+  D -> Q
+  S -> Q
+  H -> Q [style=dashed]
+  {rank=same; M; R}
+  {rank=same; D; S}
+}

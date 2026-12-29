@@ -43,7 +43,7 @@ I used bootstrap resampling to compare the Shapiro–Wilk and Anderson–Darling
 
 | Area | Work | Tools |
 | --- | --- | --- |
-| Sequencing pipelines | Aligned paired-end reads, called variants and assessed coverage on human chromosome 22. | BWA-MEM2, SAMtools, DeepVariant, SLURM |
+| [WGS sequencing pipeline](bioinformatics-engineering/genomic-pipelines/) · October 2026 | Automated paired-end read alignment, whole-genome BAM preparation, regional SNP/indel and STR calling, and QC with Slurm job arrays and dependencies. | BWA-MEM2, SAMtools, DeepVariant, ExpansionHunter, SLURM, Singularity |
 | [Genomic data analysis · GIAB trio](bioinformatics-engineering/hail/) · November 2026 | Built a whole-genome Hail VDS and MatrixTable, evaluated relatedness and independently audited 9.46 million ALT-level frequency records. | Hail, DeepVariant, Python, SLURM |
 | Workflow orchestration | Defined tasks and their dependencies in directed acyclic graphs. | Apache Airflow |
 | [Genomic sample and variant registry](bioinformatics-engineering/django/) · December 2026 | Built a Django registry for genomic pipeline outputs, VCF/gVCF genotype evidence, versioned marker interpretations and authenticated sample/run dashboards. | Django, PostgreSQL, pysam, Python |

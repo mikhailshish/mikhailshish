@@ -1,0 +1,25 @@
+# Genomic inputs, images, indexes, logs and outputs
+/data/
+/images/
+/reference/
+/results/
+*.fastq.gz
+*.fq.gz
+*.fa
+*.fasta
+*.fai
+*.bam
+*.bai
+*.cram
+*.crai
+*.vcf
+*.vcf.gz
+*.tbi
+*.csi
+*.sif
+*.tar
+*.log
+slurm-*.out
+__pycache__/
+.env
+.env.*
