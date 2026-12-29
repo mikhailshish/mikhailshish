@@ -12,6 +12,14 @@ A Django application for managing genomic samples and completed variant-calling 
 | :---: | :---: | :---: | :---: |
 | 3 | 603 | 6 | 0 |
 
+## Interface preview
+
+| Sign-in | Sample registry |
+| :---: | :---: |
+| <a href="figures/login.webp"><img src="figures/login.webp" alt="Django registry sign-in screen" width="410"></a> | <a href="figures/sample-registry.webp"><img src="figures/sample-registry.webp" alt="Searchable registry of the public GIAB trio HG002, HG003 and HG004" width="410"></a> |
+
+*Original Russian-language interface: authentication and searchable GIAB sample registry.*
+
 ## Architecture
 
 ![Architecture of the Django genomic registry, from genomic pipeline artifacts and authenticated browser requests to the ORM, database and evidence views, with the later CNV importer](figures/architecture.png)
