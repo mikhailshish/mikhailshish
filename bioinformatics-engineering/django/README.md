@@ -18,7 +18,7 @@ A Django application for managing genomic samples and completed variant-calling 
 | :---: | :---: |
 | <a href="figures/login.webp"><img src="figures/login.webp" alt="Django registry sign-in screen" width="410"></a> | <a href="figures/sample-registry.webp"><img src="figures/sample-registry.webp" alt="Searchable registry of the public GIAB trio HG002, HG003 and HG004" width="410"></a> |
 
-*Original Russian-language interface: authentication and searchable GIAB sample registry.*
+*Original Russian-language interface: authentication and searchable GIAB sample registry. The full web service was deployed and operated exclusively on the MIPT educational server; no public live demo is available.*
 
 ## Architecture
 
