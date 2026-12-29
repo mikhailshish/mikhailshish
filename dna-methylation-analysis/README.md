@@ -1,10 +1,10 @@
 # DNA methylation in pediatric acute leukemia
 
-## Large-scale methylome analysis
+## 2,000+ leukemia tumor samples
 
 **Mikhail Shishmakov** · Oxford Nanopore sequencing · Computational epigenomics · Classifier in development
 
-**Can genome-wide DNA methylation profiles help distinguish cytogenetic groups of pediatric acute leukemia?** This ongoing research combines unsupervised analysis of methylomes with independently recorded cytogenetic annotations and the development of a supervised classifier for previously unseen patients. Cohort composition, exact sample counts, group-specific findings and unpublished statistics are withheld.
+**Can genome-wide DNA methylation profiles help distinguish cytogenetic groups of pediatric acute leukemia?** This ongoing research combines unsupervised analysis of methylomes with independently recorded cytogenetic annotations and the development of a supervised classifier for previously unseen patients. The project encompasses **2,000+ leukemia tumor specimens**. Each analysis uses the subset meeting its quality-control and annotation requirements. Detailed cohort composition, subgroup sizes, group-specific findings and unpublished statistics are withheld.
 
 ## 🔒 PUBLIC RELEASE AFTER JOURNAL PUBLICATION
 
