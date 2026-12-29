@@ -1,0 +1,24 @@
+digraph HailWorkflow {
+    graph [rankdir=TB, bgcolor="white", pad="0.28", nodesep="0.34", ranksep="0.40", splines=ortho, outputorder=edgesfirst, dpi=185]
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#8274B8", fontcolor="#252A45", fillcolor="#F1EFFA", penwidth=1.2, margin="0.19,0.12"]
+    edge [color="#666B80", arrowsize=0.72, penwidth=1.25]
+    A [label=<<B>GIAB HG002 / HG003 / HG004</B><BR/>Aligned WGS BAMs and GRCh38 FASTA>, fillcolor="#E9E6F7"]
+    B [label=<<B>DeepVariant</B><BR/>Per-sample, regional variant calling>]
+    C [label=<<B>Indexed VCF / gVCF</B><BR/>bcftools assembly and checks>]
+    D [label=<<B>Hail VDS</B><BR/>Sparse reference blocks and variant entries>, fillcolor="#E5E1F7"]
+    E [label=<<B>Dense MatrixTable</B><BR/>Global genotypes and quality scores>]
+    F [label="Sample QC and\nAC / AN / AF", fillcolor="#ECF5F5", color="#6C9FA2"]
+    G [label="Exon overlap and\nKING kinship", fillcolor="#ECF5F5", color="#6C9FA2"]
+    H [label="VDS-derived multisample\ngVCF", fillcolor="#ECF5F5", color="#6C9FA2"]
+    I [label=<<B>Independent cohort audit</B>>, fillcolor="#DFEFE7", color="#619379"]
+    A -> B -> C -> D -> E
+    D -> H
+    E -> F
+    E -> G
+    D -> I
+    E -> I
+    F -> I
+    G -> I
+    {rank=same; E; H}
+    {rank=same; F; G}
+}

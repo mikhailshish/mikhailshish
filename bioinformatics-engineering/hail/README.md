@@ -16,20 +16,9 @@ The project also includes a separate audit that independently recomputes allele 
 
 ## Workflow architecture
 
-```mermaid
-flowchart TD
-    A["GIAB HG002 / HG003 / HG004<br/>Aligned WGS BAMs and GRCh38 FASTA"] --> B["DeepVariant<br/>Per-sample, regional variant calling"]
-    B --> C["Indexed VCF / gVCF<br/>bcftools assembly and checks"]
-    C --> D["Hail VDS<br/>Sparse reference blocks and variant entries"]
-    D --> E["Dense MatrixTable<br/>Global genotypes and quality scores"]
-    E --> F["Sample QC and AC / AN / AF"]
-    E --> G["Exon overlap and KING kinship"]
-    D --> H["VDS-derived multisample gVCF"]
-    D --> I["Independent cohort audit"]
-    E --> I
-    F --> I
-    G --> I
-```
+![Hail workflow from GIAB BAMs and DeepVariant to VDS, MatrixTable, QC, kinship and independent audit](figures/workflow.png)
+
+[Diagram source](figures/workflow.dot)
 
 The VDS preserves sparse genomic representations by separating reference blocks from variant records. Densification provides the genotype matrix required for downstream analyses.
 
