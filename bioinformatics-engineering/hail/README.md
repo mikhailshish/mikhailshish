@@ -1,6 +1,8 @@
 # Whole-Genome Trio Analysis with Hail
 
-**MIPT coursework · Genome in a Bottle (GIAB)**
+**Mikhail Shishmakov · MIPT · November 2026**
+
+Genome in a Bottle (GIAB) coursework
 
 This project develops a small-variant analysis workflow for the public Genome in a Bottle reference trio (HG002, HG003 and HG004). Starting with aligned whole-genome BAM files, the workflow calls variants with DeepVariant, builds a joint Hail Variant Dataset (VDS), converts it to a dense MatrixTable and calculates cohort-level and sample-level genomic statistics.
 

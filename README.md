@@ -44,7 +44,7 @@ I used bootstrap resampling to compare the Shapiro–Wilk and Anderson–Darling
 | Area | Work | Tools |
 | --- | --- | --- |
 | Sequencing pipelines | Aligned paired-end reads, called variants and assessed coverage on human chromosome 22. | BWA-MEM2, SAMtools, DeepVariant, SLURM |
-| [Genomic data analysis · GIAB trio](bioinformatics-engineering/hail/) | Built a whole-genome Hail VDS and MatrixTable, evaluated relatedness and independently audited 9.46 million ALT-level frequency records. | Hail, DeepVariant, Python, SLURM |
+| [Genomic data analysis · GIAB trio](bioinformatics-engineering/hail/) · November 2026 | Built a whole-genome Hail VDS and MatrixTable, evaluated relatedness and independently audited 9.46 million ALT-level frequency records. | Hail, DeepVariant, Python, SLURM |
 | Workflow orchestration | Defined tasks and their dependencies in directed acyclic graphs. | Apache Airflow |
 | Web development | Connected URL routes to views for a prediction application. | Django, Python |
 | DevOps | [Containerized a Flask service](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering/devops/docker-flask) with configurable settings and a health endpoint. | Docker, Flask |

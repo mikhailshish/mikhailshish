@@ -1,5 +1,7 @@
 # Technical workflow: whole-genome trio analysis with Hail
 
+**Mikhail Shishmakov · MIPT · November 2026**
+
 [← Project overview](README.md)
 
 This project builds and audits a whole-genome small-variant cohort for the public Genome in a Bottle benchmark trio HG002, HG003 and HG004. It starts with aligned whole-genome BAMs, calls variants per sample with DeepVariant, combines the gVCFs into a Hail Variant Dataset (VDS), and produces a dense MatrixTable for cohort statistics. It also reconstructs an indexed multisample gVCF from the saved VDS.
