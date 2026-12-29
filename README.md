@@ -29,6 +29,10 @@ The selected model used SiLU activations and stochastic gradient descent. I trai
 
 Four lab notebooks cover nonparametric regression with Nadaraya–Watson kernel smoothing, ridge regression and SVMs, AdaBoost with decision stumps, and K-means clustering with PCA. Each includes implementation, evaluation and interpretation of the results.
 
+**[Adult Income Classification · MIPT Digital Department](machine-learning/classical-machine-learning/adult-income-classification/)** · 2026
+
+I compared k-nearest neighbors and decision trees, tuned their hyperparameters using stratified cross-validation, and examined the effect of PCA on the UCI Adult benchmark. The selected decision tree achieved **84.38% test accuracy**.
+
 ### Bioinformatics Pipelines and Software Engineering
 
 [Coursework overview](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering) · [DevOps source code](https://github.com/mikhailshish/mikhailshish/tree/main/bioinformatics-engineering/devops)

@@ -15,7 +15,15 @@ Four laboratory notebooks covering the mathematical foundations of supervised an
 
 Each notebook contains an English introduction, methodological sections, the original code and recorded outputs, and a conclusion. The comments in the code remain in Russian.
 
-## Running the notebooks
+## Digital Department project · 2026
+
+**[Adult Income Classification](adult-income-classification/)**
+
+A separate applied classification project comparing k-nearest neighbors and decision trees before and after PCA on a course-provided version of the UCI Adult dataset. The selected decision tree achieved **84.38% test accuracy** and 66.57% positive-class F1.
+
+[Project overview and figures](adult-income-classification/) · [Notebook](adult-income-classification/adult-income-classification.ipynb)
+
+## Running the laboratory notebooks
 
 Use Python 3 and a Jupyter-compatible editor. Install the necessary packages:
 
@@ -31,6 +39,6 @@ The saved outputs are available directly in the notebooks. The four input datase
 | [`data/3.txt`](data/3.txt) (course-provided regression dataset) | Lab 02 |
 | [`data/chips.csv`](data/chips.csv), [`data/geyser.csv`](data/geyser.csv) (course-provided datasets) | Lab 02; Chips in the recorded Lab 03 experiment |
 
-See [dataset notes and attribution](data/README.md) for provenance and file details.
+See [dataset notes and attribution](data/README.md) for provenance and file details. The Adult project has its own dataset, requirements and run instructions in its project directory.
 
 [← Machine Learning and Deep Learning](../) · [Portfolio home](../../)
