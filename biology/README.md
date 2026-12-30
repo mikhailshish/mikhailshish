@@ -28,3 +28,10 @@ The handbook connects molecular events with cancer progression, covering topics 
 The PDF includes a linked table of contents and clickable references. For the interactive navigation, open the downloaded file in a PDF reader.
 
 **Acknowledgment:** Professor Natalia L. Lazarevich, whose lectures inspired the handbook. The compilation and design are credited to Mikhail Shishmakov; source references and further acknowledgments appear in the document.
+
+## Conference awards · 2024
+
+- **Best Student Research Award in Pediatrics** — [VI Studenikin Readings](https://nczd.ru/2024-12-04/), Moscow, December 4.
+- **Commendation for an outstanding oral presentation** — [VI National Congress on Regenerative Medicine](https://congress.regmedru.com/2024/pdf/program_KRM24.pdf#page=26), St. Petersburg, November 13–15.
+
+[View both certificates (PDF)](Mikhail_Shishmakov_Awards_2024.pdf)
