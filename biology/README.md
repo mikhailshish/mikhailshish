@@ -35,3 +35,9 @@ The PDF includes a linked table of contents and clickable references. For the in
 - **Commendation for an outstanding oral presentation** — [VI National Congress on Regenerative Medicine](https://congress.regmedru.com/2024/pdf/program_KRM24.pdf#page=26), St. Petersburg, November 13–15.
 
 [View both certificates (PDF)](Mikhail_Shishmakov_Awards_2024.pdf)
+
+## Professional development · June 2025
+
+**NGS Technologies and Sequencing Data Analysis** · 44-hour course
+
+<a href="Mikhail_Shishmakov_NGS_Certificate_2025.png"><img src="Mikhail_Shishmakov_NGS_Certificate_2025.png" alt="Mikhail Shishmakov’s certificate for the 44-hour NGS Technologies and Sequencing Data Analysis course" width="320"></a>
